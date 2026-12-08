@@ -1,0 +1,44 @@
+<idea-plugin>
+    <id>dev.omniroute.jetbrains</id>
+    <name>OmniRoute Agent</name>
+    <vendor email="salemcode8@users.noreply.github.com" url="https://github.com/SalemCode8/Jetbrains-OmniRoute">SalemCode8</vendor>
+    <version>0.1.0</version>
+
+    <description><![CDATA[
+        OmniRoute coding agent for JetBrains AI.<br/>
+        Connects IntelliJ-based IDEs to a self-hosted OmniRoute server and exposes an ACP coding agent for JetBrains AI/Air.<br/>
+        Features:<br/>
+        - ACP v1 agent for the JetBrains AI/Air agent selector<br/>
+        - Model selector loaded from OmniRoute /v1/models<br/>
+        - Thinking level selector with reasoning_effort support<br/>
+        - Streaming chat responses and tool-call activity<br/>
+        - Project-scoped autonomous tools for reading, searching, editing, deleting, and running commands<br/>
+        - API key storage in IntelliJ Password Safe<br/>
+        Source: https://github.com/SalemCode8/Jetbrains-OmniRoute
+    ]]></description>
+
+    <change-notes><![CDATA[
+        Initial public release.<br/>
+        - ACP agent for JetBrains AI/Air<br/>
+        - Model and thinking level selectors<br/>
+        - Project-scoped autonomous coding tools<br/>
+        - Password Safe API key storage
+    ]]></change-notes>
+
+    <idea-version since-build="243" until-build="263.*"/>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <actions>
+        <action id="OmniRoute.RegisterAcpAgent" class="dev.omniroute.jetbrains.acp.RegisterAcpAgentAction" text="Register OmniRoute ACP Agent" description="Register OmniRoute in JetBrains AI Agents using ACP">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceImplementation="dev.omniroute.jetbrains.settings.OmniRouteSettings"/>
+        <applicationConfigurable parentId="tools" instance="dev.omniroute.jetbrains.settings.OmniRouteConfigurable" id="dev.omniroute.jetbrains.settings" displayName="OmniRoute"/>
+        <projectService serviceImplementation="dev.omniroute.jetbrains.agent.AgentSessionService"/>
+        <toolWindow id="OmniRoute" anchor="right" factoryClass="dev.omniroute.jetbrains.ui.OmniRouteToolWindowFactory"/>
+    </extensions>
+</idea-plugin>

@@ -1,0 +1,34 @@
+name: release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Prepare signing certificate
+        run: printf '%s' "${{ secrets.CERTIFICATE_CHAIN }}" > "$RUNNER_TEMP/omniroute-chain.crt"
+
+      - name: Sign and publish plugin
+        env:
+          OMNIROUTE_PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
+          OMNIROUTE_PRIVATE_KEY_PASSWORD: ${{ secrets.PRIVATE_KEY_PASSWORD }}
+          OMNIROUTE_CERTIFICATE_CHAIN: ${{ secrets.CERTIFICATE_CHAIN }}
+          OMNIROUTE_CERTIFICATE_CHAIN_FILE: ${{ runner.temp }}/omniroute-chain.crt
+          ORG_GRADLE_PROJECT_intellijPlatformPublishingToken: ${{ secrets.PUBLISH_TOKEN }}
+        run: ./gradlew test verifyPlugin buildPlugin signPlugin verifyPluginSignature publishPlugin
