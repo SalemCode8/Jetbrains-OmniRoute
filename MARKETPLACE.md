@@ -34,13 +34,14 @@ Source code: https://github.com/SalemCode8/Jetbrains-OmniRoute
 - LLM
 - Developer Tools
 
-## Screenshot checklist
+## Screenshots
 
-- [ ] OmniRoute agent selected in JetBrains AI/Air
-- [ ] Model selector showing OmniRoute models
-- [ ] Thinking level selector
-- [ ] Tool-call activity during a coding task
-- [ ] OmniRoute tool window
+Generated assets live in `marketplace/screenshots/`:
+
+- `01-air-omniroute-session.png` — real captured Air/OmniRoute session window, resized to 1200 x 760
+- `02-model-selector.png` — model selector feature mockup
+- `03-thinking-selector.png` — thinking level feature mockup
+- `04-tool-activity.png` — tool activity feature mockup
 
 Recommended size: 1200 x 760 px or larger, consistent aspect ratio, no personal information.
 
