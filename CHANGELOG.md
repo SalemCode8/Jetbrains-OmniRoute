@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Set Marketplace-compatible `until-build` to `263.*`.
+- Fix Marketplace duplicate-version upload error.
+
 ## 0.1.0
 
 - Initial public release.
