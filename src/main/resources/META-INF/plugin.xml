@@ -25,7 +25,7 @@
         - Password Safe API key storage
     ]]></change-notes>
 
-    <idea-version since-build="243" until-build="263.*"/>
+    <idea-version since-build="243" until-build="264.*"/>
 
     <depends>com.intellij.modules.platform</depends>
 

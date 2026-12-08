@@ -19,7 +19,7 @@ intellijPlatform {
     pluginConfiguration {
         ideaVersion {
             sinceBuild.set("243")
-            untilBuild.set("263.*")
+            untilBuild.set("264.*")
         }
     }
     pluginVerification {
